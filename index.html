@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fall Waves: 3D obstacle race for Android</title>
+<meta name="description" content="Fall Waves is a colourful 3D obstacle race for Android with 800 levels in 8 worlds above the sea.">
+<meta name="theme-color" content="#0d7fe0">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#worlds">Skip to the game</a>
+<header class="hero"><div class="in">
+<h1><img src="img/logo.webp" width="900" height="458" alt="Fall Waves"></h1>
+<p>Run, jump and dive to the finish before the places run out.</p>
+<div class="go"><a class="btn" href="#race">Watch a race</a><span class="soon">Coming soon to Google Play</span></div>
+</div></header>
+<div class="rail"></div>
+<main>
+<section class="worlds" id="worlds"><div class="in">
+<h2>800 levels in 8 worlds</h2>
+<p>You start on the easy islands. Every level is a little harder than the one before. Tap a world to look around.</p>
+<div class="stage"><img id="view" src="img/world1.jpg" width="1280" height="720" alt="Sunny Islands race track"><div aria-live="polite"><h3 id="name">Sunny Islands</h3><span id="range">Levels 1 to 100</span></div></div>
+<div class="pick">
+<button type="button" aria-pressed="true" data-n="1" data-name="Sunny Islands" data-c="#0d7fe0" data-t="Palms, sailing boats and spinning beams above blue water."><img src="img/world1_small.jpg" width="320" height="180" alt="Sunny Islands"></button>
+<button type="button" aria-pressed="false" data-n="2" data-name="Lava Land" data-c="#c8431a" data-t="Volcanoes all around, and you do not want to miss that jump."><img src="img/world2_small.jpg" width="320" height="180" alt="Lava Land"></button>
+<button type="button" aria-pressed="false" data-n="3" data-name="Frozen Coast" data-c="#1f74c9" data-t="Icebergs, snow and barrels rolling your way."><img src="img/world3_small.jpg" width="320" height="180" alt="Frozen Coast"></button>
+<button type="button" aria-pressed="false" data-n="4" data-name="Jungle Bay" data-c="#0b7f77" data-t="Swinging balls between the trees."><img src="img/world4_small.jpg" width="320" height="180" alt="Jungle Bay"></button>
+<button type="button" aria-pressed="false" data-n="5" data-name="Candy Kingdom" data-c="#c22f86" data-t="Cupcakes, lollipops and big red boxing gloves."><img src="img/world5_small.jpg" width="320" height="180" alt="Candy Kingdom"></button>
+<button type="button" aria-pressed="false" data-n="6" data-name="Space Station" data-c="#33178f" data-t="Neon rings and planets over a dark sea."><img src="img/world6_small.jpg" width="320" height="180" alt="Space Station"></button>
+<button type="button" aria-pressed="false" data-n="7" data-name="Desert Dunes" data-c="#a55a10" data-t="Rock towers, cactus islands and long hops."><img src="img/world7_small.jpg" width="320" height="180" alt="Desert Dunes"></button>
+<button type="button" aria-pressed="false" data-n="8" data-name="Crown Arena" data-c="#5a1f9e" data-t="The last 100 levels, and the hardest."><img src="img/world8_small.jpg" width="320" height="180" alt="Crown Arena"></button>
+</div>
+</div></section>
+<section class="race in" id="race">
+<div><h2>Fall in, climb out, keep running</h2>
+<p>Up to 38 beans start together. If you land in the water you are back at the last checkpoint, but the clock does not stop.</p></div>
+<video controls playsinline preload="none" poster="img/race.jpg" src="race.mp4" width="1280" height="576">Your browser cannot play this video.</video>
+</section>
+<section class="ways"><div class="in"><div class="sheet">
+<h2>More ways to play</h2>
+<dl>
+<div><dt>Master Round</dt><dd>Finish all 800 levels, then run them again, built harder.</dd></div>
+<div><dt>Championship</dt><dd>Several rounds in a row, with fewer places each time.</dd></div>
+<div><dt>Party games</dt><dd>Falling tiles, a tail to steal, a tower to climb before the water.</dd></div>
+<div><dt>Survival</dt><dd>Stay on the platform longer than everybody else.</dd></div>
+<div><dt>With friends</dt><dd>Open an online room and send them the room code.</dd></div>
+</dl>
+</div></div></section>
+<section class="crowd"><div class="in"><h2>Who do you want to be?</h2>
+<p>Unlock 60 characters by playing: a chicken, a pirate, a frog, a cactus, a princess and many more. Outfits change how you look, never how fast you run.</p></div>
+<img src="img/characters.jpg" width="1920" height="840" loading="lazy" alt="Fourteen of the characters standing on two steps above the sea"></section>
+<section class="parents"><div class="in">
+<img src="img/chicken.webp" width="307" height="334" alt="">
+<div><h2>For parents</h2>
+<ul>
+<li>The game shows ads, but never during a race. Nothing is sold for money.</li>
+<li>It asks for the year of birth first. Players under 18 do not get ads based on their interests.</li>
+<li>Players under 13 have no voice chat and send ready-made phrases instead of writing.</li>
+<li>Rivals in single-player races are controlled by the game. In online rooms you meet real players.</li>
+<li>Please agree on playing times and take breaks.</li>
+</ul></div>
+</div></section>
+</main>
+<footer><div class="in"><span>Fall Waves by Kamaltech</span><a href="privacy.html">Privacy policy</a><a href="delete-account.html">Delete my online account</a></div></footer>
+<script>
+const view=document.getElementById('view'),box=document.querySelector('.worlds'),all=document.querySelectorAll('.pick button');
+all.forEach(b=>b.addEventListener('click',()=>{
+  all.forEach(o=>o.setAttribute('aria-pressed',o===b));
+  const n=+b.dataset.n;
+  view.src='img/world'+n+'.jpg';view.alt=b.dataset.name+' race track';
+  document.getElementById('name').textContent=b.dataset.name;
+  document.getElementById('range').textContent='Levels '+((n-1)*100+1)+' to '+n*100;
+  box.style.setProperty('--world',b.dataset.c);
+}));
+</script>
+</body>
+</html>
